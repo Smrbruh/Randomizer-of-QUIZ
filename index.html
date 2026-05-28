@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electronica QUIZ</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --bg: #040b18;
+    --bg2: #060e1f;
+    --bg3: #0a1428;
+    --card: #0d1e38;
+    --card2: #0f2040;
+    --border: #1a3a6a;
+    --border2: #1e4480;
+    --accent: #00d4ff;
+    --accent2: #0096ff;
+    --accent3: #00ffaa;
+    --gold: #ffd700;
+    --red: #ff3c5c;
+    --green: #00e87a;
+    --text: #d4e8ff;
+    --text2: #8bafd4;
+    --text3: #4a7aa8;
+    --glow: 0 0 20px rgba(0,212,255,0.3);
+    --glow2: 0 0 40px rgba(0,212,255,0.15);
+    --shadow: 0 8px 32px rgba(0,0,0,0.6);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Exo 2', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(0,100,200,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(0,212,255,0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* GRID BG */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(0,150,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,150,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #app {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 30px 20px 10px;
+    width: 100%;
+    max-width: 900px;
+  }
+
+  .logo-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  .logo-icon {
+    font-size: 28px;
+    filter: drop-shadow(0 0 8px var(--accent));
+  }
+
+  .logo-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 20px rgba(0,212,255,0.4));
+  }
+
+  .logo-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--text3);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  /* SCREEN */
+  .screen { display: none; width: 100%; max-width: 900px; }
+  .screen.active { display: block; }
+
+  /* START SCREEN */
+  .start-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: var(--shadow), var(--glow2);
+    text-align: center;
+  }
+
+  .start-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+  }
+
+  .start-desc {
+    color: var(--text2);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  .stat-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 24px;
+    text-align: center;
+    min-width: 100px;
+  }
+
+  .stat-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 28px;
+    color: var(--accent);
+    font-weight: bold;
+    display: block;
+    text-shadow: 0 0 10px rgba(0,212,255,0.5);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .topic-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 32px;
+  }
+
+  .tag {
+    background: rgba(0,150,255,0.1);
+    border: 1px solid rgba(0,150,255,0.25);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 11px;
+    color: var(--accent2);
+    letter-spacing: 1px;
+  }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border-radius: 10px;
+    border: none;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #000;
+    box-shadow: 0 0 20px rgba(0,212,255,0.3);
+  }
+
+  .btn-primary:hover, .btn-primary:active {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(0,212,255,0.5);
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border2);
+    color: var(--text2);
+  }
+
+  .btn-outline:hover, .btn-outline:active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,212,255,0.05);
+  }
+
+  .btn-danger {
+    background: rgba(255,60,92,0.15);
+    border: 1px solid var(--red);
+    color: var(--red);
+  }
+
+  .btn-danger:hover { background: rgba(255,60,92,0.25); }
+
+  .btn-success {
+    background: rgba(0,232,122,0.15);
+    border: 1px solid var(--green);
+    color: var(--green);
+  }
+
+  .btn-sm {
+    padding: 9px 20px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+
+  /* QUIZ SCREEN */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .quiz-counter {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--text3);
+    letter-spacing: 1px;
+  }
+
+  .quiz-counter span { color: var(--accent); font-size: 16px; }
+
+  .quiz-score-display {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .score-chip {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    letter-spacing: 1px;
+  }
+
+  .score-chip.correct {
+    background: rgba(0,232,122,0.12);
+    border: 1px solid rgba(0,232,122,0.3);
+    color: var(--green);
+  }
+
+  .score-chip.wrong {
+    background: rgba(255,60,92,0.12);
+    border: 1px solid rgba(255,60,92,0.3);
+    color: var(--red);
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    background: var(--bg3);
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent), var(--accent3));
+    border-radius: 4px;
+    transition: width 0.4s ease;
+    box-shadow: 0 0 10px rgba(0,212,255,0.5);
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-meta {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .q-badge {
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .q-badge.easy { background: rgba(0,232,122,0.12); border: 1px solid rgba(0,232,122,0.3); color: var(--green); }
+  .q-badge.medium { background: rgba(255,215,0,0.12); border: 1px solid rgba(255,215,0,0.3); color: var(--gold); }
+  .q-badge.hard { background: rgba(255,60,92,0.12); border: 1px solid rgba(255,60,92,0.3); color: var(--red); }
+
+  .q-type-badge {
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(0,150,255,0.1);
+    border: 1px solid rgba(0,150,255,0.2);
+    color: var(--accent2);
+    text-transform: uppercase;
+  }
+
+  .q-text {
+    font-size: clamp(15px, 3vw, 18px);
+    line-height: 1.65;
+    color: var(--text);
+    font-weight: 400;
+    margin-bottom: 24px;
+  }
+
+  /* OPTIONS */
+  .options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    width: 100%;
+    color: var(--text2);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  .option-btn:hover:not(:disabled):not(.selected) {
+    border-color: var(--accent2);
+    color: var(--text);
+    background: rgba(0,150,255,0.08);
+    transform: translateX(4px);
+  }
+
+  .option-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--text3);
+    min-width: 22px;
+    transition: color 0.2s;
+  }
+
+  .option-btn.correct-ans {
+    border-color: var(--green);
+    background: rgba(0,232,122,0.1);
+    color: var(--text);
+  }
+  .option-btn.correct-ans .option-label { color: var(--green); }
+
+  .option-btn.wrong-ans {
+    border-color: var(--red);
+    background: rgba(255,60,92,0.1);
+    color: var(--text);
+  }
+  .option-btn.wrong-ans .option-label { color: var(--red); }
+
+  .option-btn.correct-reveal {
+    border-color: var(--green);
+    background: rgba(0,232,122,0.07);
+  }
+
+  .option-btn:disabled { cursor: not-allowed; opacity: 0.85; }
+
+  /* FEEDBACK */
+  .feedback-box {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    display: none;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .feedback-box.show { display: block; }
+  .feedback-box.correct { background: rgba(0,232,122,0.1); border: 1px solid rgba(0,232,122,0.3); color: var(--green); }
+  .feedback-box.incorrect { background: rgba(255,60,92,0.1); border: 1px solid rgba(255,60,92,0.3); color: var(--red); }
+
+  /* NAV BUTTONS */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  /* RESULTS SCREEN */
+  .result-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px 32px;
+    box-shadow: var(--shadow), var(--glow2);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .result-pct {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: clamp(56px, 12vw, 96px);
+    color: var(--accent);
+    font-weight: bold;
+    line-height: 1;
+    text-shadow: 0 0 30px rgba(0,212,255,0.5);
+    margin-bottom: 6px;
+  }
+
+  .result-rating {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    margin-bottom: 28px;
+    text-transform: uppercase;
+  }
+
+  .result-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .res-stat {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 12px;
+  }
+
+  .res-stat-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 28px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .res-stat-num.green { color: var(--green); text-shadow: 0 0 10px rgba(0,232,122,0.4); }
+  .res-stat-num.red { color: var(--red); text-shadow: 0 0 10px rgba(255,60,92,0.4); }
+  .res-stat-num.blue { color: var(--accent); text-shadow: 0 0 10px rgba(0,212,255,0.4); }
+
+  .res-stat-label { font-size: 11px; color: var(--text3); letter-spacing: 1px; text-transform: uppercase; }
+
+  .result-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* REVIEW SCREEN */
+  .review-header {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  .review-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 12px;
+  }
+
+  .review-item .q-text { font-size: 14px; margin-bottom: 12px; }
+
+  .review-ans {
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+
+  .review-ans.your-ans { background: rgba(255,60,92,0.1); border: 1px solid rgba(255,60,92,0.25); color: var(--red); }
+  .review-ans.correct-ans-r { background: rgba(0,232,122,0.1); border: 1px solid rgba(0,232,122,0.25); color: var(--green); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .q-card { padding: 20px 16px; }
+    .start-card { padding: 24px 16px; }
+    .result-card { padding: 28px 16px; }
+    .nav-row { flex-direction: column; }
+    .nav-row .btn { width: 100%; justify-content: center; }
+    .quiz-header { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+  /* KEYBOARD HINT */
+  .kbd-hint {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    text-align: center;
+    margin-top: 10px;
+    letter-spacing: 1px;
+  }
+
+  kbd {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 11px;
+    color: var(--text2);
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .separator {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 20px auto;
+  }
+
+  /* PULSE animation for start btn */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(0,212,255,0.3); }
+    50% { box-shadow: 0 0 40px rgba(0,212,255,0.6), 0 0 60px rgba(0,212,255,0.2); }
+  }
+  .btn-primary { animation: pulse-glow 3s ease-in-out infinite; }
+  .btn-primary:hover { animation: none; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="header">
+    <div class="logo-line">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-title">Electronica QUIZ</span>
+      <span class="logo-icon">⚡</span>
+    </div>
+    <div class="logo-sub">Electronics Engineering · Interactive Assessment Platform</div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="startScreen" class="screen active">
+    <div class="start-card">
+      <div class="start-title">ELECTRONICS ENGINEERING QUIZ</div>
+      <p class="start-desc">Test your knowledge across all major electronics topics — from basic circuit laws and semiconductors to amplifiers, power supplies, and digital systems. Questions are randomized every session.</p>
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="stat-num" id="totalQNum">320</span>
+          <span class="stat-label">Questions</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Difficulty Levels</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">15+</span>
+          <span class="stat-label">Topics</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">10</span>
+          <span class="stat-label">Question Types</span>
+        </div>
+      </div>
+      <div class="topic-tags">
+        <span class="tag">Ohm's Law</span><span class="tag">KCL / KVL</span><span class="tag">Semiconductors</span>
+        <span class="tag">Diodes</span><span class="tag">Transistors (BJT/FET)</span><span class="tag">MOSFET</span>
+        <span class="tag">Amplifiers</span><span class="tag">Op-Amps</span><span class="tag">Power Supplies</span>
+        <span class="tag">AC/DC Circuits</span><span class="tag">Capacitors</span><span class="tag">Inductors</span>
+        <span class="tag">Digital Electronics</span><span class="tag">DC Motors</span><span class="tag">AC Motors</span>
+        <span class="tag">Oscilloscope</span><span class="tag">Multimeter</span><span class="tag">Rectifiers</span>
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz()" id="startBtn">▶ START QUIZ</button>
+      <div class="kbd-hint" style="margin-top:16px;">Keyboard: <kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> select · <kbd>→</kbd> next · <kbd>←</kbd> previous</div>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" class="screen">
+    <div class="quiz-header">
+      <div class="quiz-counter">QUESTION <span id="qNum">1</span> / <span id="qTotal">320</span></div>
+      <div class="quiz-score-display">
+        <div class="score-chip correct">✓ <span id="scoreCorrect">0</span></div>
+        <div class="score-chip wrong">✗ <span id="scoreWrong">0</span></div>
+        <button class="btn btn-outline btn-sm" onclick="confirmRestart()">↺ RESTART</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar" style="width:0%"></div>
+    </div>
+
+    <div class="q-card" id="qCard">
+      <div class="q-meta">
+        <span class="q-badge" id="qDiffBadge">Easy</span>
+        <span class="q-type-badge" id="qTypeBadge">MCQ</span>
+      </div>
+      <div class="q-text" id="qText">Loading...</div>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()">◀ PREVIOUS</button>
+      <div class="kbd-hint"><kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> &nbsp;·&nbsp; <kbd>←</kbd><kbd>→</kbd></div>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">NEXT ▶</button>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div id="resultScreen" class="screen">
+    <div class="result-card">
+      <div class="logo-sub" style="margin-bottom:8px;">QUIZ COMPLETE</div>
+      <div class="result-pct" id="resPct">0%</div>
+      <div class="result-rating" id="resRating">—</div>
+      <div class="separator"></div>
+      <div class="result-stats-grid">
+        <div class="res-stat">
+          <span class="res-stat-num green" id="resCorrect">0</span>
+          <span class="res-stat-label">Correct</span>
+        </div>
+        <div class="res-stat">
+          <span class="res-stat-num red" id="resWrong">0</span>
+          <span class="res-stat-label">Incorrect</span>
+        </div>
+        <div class="res-stat">
+          <span class="res-stat-num blue" id="resTotal">0</span>
+          <span class="res-stat-label">Answered</span>
+        </div>
+        <div class="res-stat">
+          <span class="res-stat-num" id="resSkipped" style="color:var(--gold)">0</span>
+          <span class="res-stat-label">Skipped</span>
+        </div>
+      </div>
+      <div class="result-btns">
+        <button class="btn btn-primary" onclick="startQuiz()">↺ NEW QUIZ</button>
+        <button class="btn btn-outline" onclick="showReview()" id="reviewBtn">🔍 REVIEW MISTAKES</button>
+        <button class="btn btn-outline" onclick="goHome()">⌂ HOME</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEW SCREEN -->
+  <div id="reviewScreen" class="screen">
+    <div class="review-header">⚠ REVIEW MISTAKES</div>
+    <div id="reviewList"></div>
+    <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="startQuiz()">↺ NEW QUIZ</button>
+      <button class="btn btn-outline" onclick="showResults()">◀ BACK TO RESULTS</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===================================================================
+// QUESTION DATABASE — 320 Questions
+// ===================================================================
+const RAW_QUESTIONS = [
+
+// ===================== SECTION 1: BASIC ELECTRICITY & CONCEPTS =====================
+{q:"What is the unit of electric charge?",o:["Volt","Ampere","Coulomb","Ohm"],a:2,d:"easy",t:"MCQ"},
+{q:"One ampere is defined as:",o:["One joule per coulomb","One coulomb per second","One watt per volt","One volt per ohm"],a:1,d:"easy",t:"MCQ"},
+{q:"Voltage is defined as energy per unit:",o:["Time","Power","Charge","Current"],a:2,d:"easy",t:"Conceptual"},
+{q:"The unit of voltage is:",o:["Ampere","Watt","Coulomb","Volt"],a:3,d:"easy",t:"MCQ"},
+{q:"Conventional current flows from:",o:["Negative to positive","Low to high potential","High to low potential","Cathode to anode"],a:2,d:"easy",t:"MCQ"},
+{q:"Electron flow direction is:",o:["Same as conventional current","From high to low potential","From negative to positive terminal","From positive to negative terminal"],a:2,d:"easy",t:"MCQ"},
+{q:"Which of the following is the best electrical conductor?",o:["Glass","Silicon","Silver","Rubber"],a:2,d:"easy",t:"MCQ"},
+{q:"Which material is an insulator?",o:["Copper","Aluminum","Rubber","Silver"],a:2,d:"easy",t:"MCQ"},
+{q:"Conductance is the inverse of:",o:["Voltage","Current","Resistance","Power"],a:2,d:"easy",t:"MCQ"},
+{q:"The unit of conductance is:",o:["Ohm","Farad","Siemens","Henry"],a:2,d:"easy",t:"MCQ"},
+{q:"What does a node represent in a circuit?",o:["A circuit component","A junction where two or more elements connect","A path for current flow","A voltage source"],a:1,d:"medium",t:"Conceptual"},
+{q:"A branch in a circuit is:",o:["A junction point","A path connecting two nodes","A loop equation","A voltage divider"],a:1,d:"medium",t:"Conceptual"},
+{q:"The relationship between electric field E and voltage V over distance d is:",o:["E = V × d","E = V / d","E = d / V","E = V + d"],a:1,d:"hard",t:"Formula"},
+{q:"Electrical energy is stored in the electric field inside a:",o:["Resistor","Inductor","Capacitor","Transistor"],a:2,d:"easy",t:"MCQ"},
+{q:"In the analogy of electricity to fluid flow, voltage corresponds to:",o:["Flow rate","Pipe diameter","Pressure","Fluid type"],a:2,d:"easy",t:"Conceptual"},
+{q:"A superconductor below its critical temperature has:",o:["Very high resistance","Infinite resistance","Zero resistance","Negative resistance"],a:2,d:"medium",t:"MCQ"},
+{q:"Which of the following generates electricity by converting mechanical energy?",o:["Battery","Solar panel","Generator","Capacitor"],a:2,d:"easy",t:"MCQ"},
+{q:"Which energy conversion occurs inside a battery?",o:["Mechanical to electrical","Chemical to electrical","Thermal to electrical","Solar to electrical"],a:1,d:"easy",t:"MCQ"},
+{q:"The first transatlantic radio transmission was achieved by:",o:["Lee De Forest","Thomas Edison","Guglielmo Marconi","Nikola Tesla"],a:2,d:"medium",t:"History"},
+{q:"The transistor was demonstrated at Bell Laboratories in:",o:["1940","1945","1947","1951"],a:2,d:"medium",t:"History"},
+{q:"Who invented the integrated circuit at Texas Instruments?",o:["Robert Noyce","Jack Kilby","William Shockley","John Bardeen"],a:1,d:"medium",t:"History"},
+{q:"The first microprocessor was introduced by Intel in:",o:["1965","1969","1971","1975"],a:2,d:"medium",t:"History"},
+{q:"The Intel 4004 microprocessor contained approximately how many transistors?",o:["230","2,300","23,000","2,300,000"],a:1,d:"hard",t:"History"},
+{q:"Digital circuits work with how many distinct voltage states?",o:["1","2","4","8"],a:1,d:"easy",t:"MCQ"},
+{q:"In digital systems, what voltage range typically represents binary 0 (LOW)?",o:["0 to 0.4 V","2 to 5 V","0 to 5 V","−5 to 0 V"],a:0,d:"medium",t:"MCQ"},
+{q:"An analog circuit produces:",o:["Only HIGH or LOW output","A binary output","A continuous range of output values","A fixed DC output"],a:2,d:"easy",t:"MCQ"},
+{q:"An A/D converter converts:",o:["DC to AC","Analog signal to digital data","Digital data to analog signal","AC to DC"],a:1,d:"easy",t:"MCQ"},
+{q:"For a 5-bit ADC, how many output levels are possible?",o:["5","16","32","64"],a:2,d:"medium",t:"Calculation"},
+{q:"For an 8-bit DAC, how many discrete levels can it represent?",o:["8","64","128","256"],a:3,d:"medium",t:"Calculation"},
+{q:"A circuit that amplifies a signal is called a(n):",o:["Attenuator","Comparator","Amplifier","Rectifier"],a:2,d:"easy",t:"MCQ"},
+{q:"A circuit that converts AC to DC is called a:",o:["Inverter","Rectifier","Oscillator","Modulator"],a:1,d:"easy",t:"MCQ"},
+{q:"A circuit that converts DC to AC is called a(n):",o:["Rectifier","Attenuator","Inverter / Oscillator","Detector"],a:2,d:"easy",t:"MCQ"},
+{q:"A filter in electronics:",o:["Amplifies all frequencies","Removes unwanted frequencies","Converts AC to DC","Stores electrical energy"],a:1,d:"easy",t:"MCQ"},
+{q:"A comparator circuit:",o:["Amplifies voltage","Converts digital to analog","Compares signal voltage to a reference","Removes noise from a signal"],a:2,d:"medium",t:"MCQ"},
+{q:"A schematic diagram shows:",o:["Signal flow only","All individual parts and their connections","Physical layout of the PCB","Only active components"],a:1,d:"easy",t:"MCQ"},
+{q:"A block diagram shows:",o:["Individual component ratings","All part connections","Functions and signal flow of a system","PCB manufacturing steps"],a:2,d:"easy",t:"MCQ"},
+
+// ===================== SECTION 2: OHM'S LAW & BASIC CALCULATIONS =====================
+{q:"Ohm's Law states that voltage equals:",o:["I + R","I / R","I × R","R / I"],a:2,d:"easy",t:"Formula"},
+{q:"If V = 12 V and R = 4 Ω, what is the current?",o:["48 A","0.33 A","3 A","8 A"],a:2,d:"easy",t:"Calculation"},
+{q:"If I = 2 A and R = 10 Ω, what is the voltage?",o:["5 V","0.2 V","20 V","12 V"],a:2,d:"easy",t:"Calculation"},
+{q:"If V = 9 V and I = 3 A, what is the resistance?",o:["27 Ω","0.33 Ω","3 Ω","6 Ω"],a:2,d:"easy",t:"Calculation"},
+{q:"Power dissipated in a resistor is given by:",o:["P = V / I","P = V + I","P = V × I","P = R / V"],a:2,d:"easy",t:"Formula"},
+{q:"A 10 Ω resistor carries 2 A. The power dissipated is:",o:["20 W","5 W","40 W","0.2 W"],a:2,d:"easy",t:"Calculation"},
+{q:"Using P = V²/R, what is the power with V = 6 V and R = 3 Ω?",o:["2 W","12 W","18 W","3 W"],a:1,d:"medium",t:"Calculation"},
+{q:"Using P = I²R, what is the power with I = 3 A and R = 5 Ω?",o:["15 W","1.67 W","45 W","8 W"],a:2,d:"medium",t:"Calculation"},
+{q:"What happens to current when resistance doubles (voltage constant)?",o:["Doubles","Stays the same","Halves","Quadruples"],a:2,d:"easy",t:"Conceptual"},
+{q:"The shape of the Volt-Ampere (V-I) characteristic curve for a resistor is:",o:["Exponential","A straight line through the origin","A parabola","A step function"],a:1,d:"easy",t:"MCQ"},
+{q:"A 60 W light bulb operates at 120 V. What is the current drawn?",o:["0.25 A","0.5 A","1 A","2 A"],a:1,d:"medium",t:"Calculation"},
+{q:"A 60 W light bulb at 120 V. What is its resistance?",o:["60 Ω","120 Ω","240 Ω","2 Ω"],a:2,d:"medium",t:"Calculation"},
+{q:"Which formula correctly gives resistance from power and voltage?",o:["R = P × V","R = V² / P","R = P / V²","R = P × V²"],a:1,d:"medium",t:"Formula"},
+
+// ===================== SECTION 3: SERIES CIRCUITS =====================
+{q:"In a series circuit, the current through all components is:",o:["Different in each component","Zero","The same","Proportional to resistance"],a:2,d:"easy",t:"MCQ"},
+{q:"In a series circuit, the total resistance equals:",o:["The smallest resistor","The product of all resistors","The sum of all resistors","The average of all resistors"],a:2,d:"easy",t:"MCQ"},
+{q:"Three resistors of 5 Ω, 10 Ω, and 15 Ω are in series. Total resistance is:",o:["1.8 Ω","30 Ω","10 Ω","50 Ω"],a:1,d:"easy",t:"Calculation"},
+{q:"In a series circuit with a 30 V supply and total resistance 6 Ω, the current is:",o:["5 A","0.2 A","180 A","24 A"],a:0,d:"easy",t:"Calculation"},
+{q:"In a series circuit, voltage drops across resistors:",o:["Are all equal","Sum to zero","Sum to the supply voltage","Are proportional to current"],a:2,d:"easy",t:"MCQ"},
+{q:"If one component fails (open) in a series circuit:",o:["The other components still work","Current increases","All components stop working","Only that component stops"],a:2,d:"easy",t:"MCQ"},
+{q:"The voltage across a 3 Ω resistor in a series circuit carrying 2 A is:",o:["1.5 V","5 V","6 V","0.67 V"],a:2,d:"easy",t:"Calculation"},
+{q:"Two 10 Ω resistors in series are connected to 20 V. Voltage across each resistor is:",o:["20 V","5 V","10 V","2 V"],a:2,d:"easy",t:"Calculation"},
+{q:"The voltage divider rule says the voltage across a resistor is proportional to:",o:["Its conductance","Its inductance","Its resistance","Total current"],a:2,d:"medium",t:"Conceptual"},
+{q:"With two equal resistors in series across a supply, each resistor gets what percentage of total voltage?",o:["100%","75%","50%","25%"],a:2,d:"easy",t:"Conceptual"},
+{q:"If resistors are added in series, the total current from the source:",o:["Increases","Stays the same","Decreases","Doubles"],a:2,d:"easy",t:"MCQ"},
+
+// ===================== SECTION 4: PARALLEL CIRCUITS =====================
+{q:"In a parallel circuit, the voltage across each branch is:",o:["Different","Zero","The same","Proportional to current"],a:2,d:"easy",t:"MCQ"},
+{q:"In a parallel circuit, the total current from the source equals:",o:["The current in any one branch","The smallest branch current","The product of branch currents","The sum of all branch currents"],a:3,d:"easy",t:"MCQ"},
+{q:"Adding more branches in parallel causes total resistance to:",o:["Increase","Stay the same","Decrease","Double"],a:2,d:"easy",t:"MCQ"},
+{q:"The total resistance of two 10 Ω resistors in parallel is:",o:["20 Ω","10 Ω","5 Ω","0.1 Ω"],a:2,d:"easy",t:"Calculation"},
+{q:"If one branch fails (open) in a parallel circuit:",o:["All branches stop","Current increases in other branches","Total voltage drops to zero","Other branches continue to work"],a:3,d:"easy",t:"MCQ"},
+{q:"In a parallel circuit, current:",o:["Remains the same in all paths","Splits among branches","Adds up across each branch","Is zero in all branches"],a:1,d:"easy",t:"MCQ"},
+{q:"Two resistors, 20 Ω and 60 Ω, in parallel across 30 V. Current through 20 Ω resistor:",o:["0.5 A","1.5 A","2 A","3 A"],a:1,d:"medium",t:"Calculation"},
+{q:"Two resistors, 20 Ω and 60 Ω, in parallel across 30 V. Total current from source:",o:["0.5 A","1 A","1.5 A","2 A"],a:3,d:"medium",t:"Calculation"},
+{q:"Adding more loads in a parallel circuit will:",o:["Increase total resistance","Decrease total resistance","Have no effect on resistance","Decrease total voltage"],a:1,d:"easy",t:"MCQ"},
+{q:"In a parallel circuit, the branch with the LEAST resistance carries:",o:["No current","The least current","The most current","Half the total current"],a:2,d:"medium",t:"Conceptual"},
+{q:"The total resistance in a parallel circuit is always:",o:["Greater than the largest resistor","Equal to the smallest resistor","Less than the smallest individual resistor","Equal to the sum of all resistors"],a:2,d:"medium",t:"Conceptual"},
+{q:"A parallel circuit can be described as a:",o:["Voltage divider","Current divider","Power multiplier","Resistance adder"],a:1,d:"medium",t:"Conceptual"},
+
+// ===================== SECTION 5: KIRCHHOFF'S LAWS =====================
+{q:"Kirchhoff's Current Law (KCL) is based on conservation of:",o:["Energy","Power","Charge","Voltage"],a:2,d:"easy",t:"MCQ"},
+{q:"Kirchhoff's Voltage Law (KVL) is based on conservation of:",o:["Charge","Mass","Energy","Current"],a:2,d:"easy",t:"MCQ"},
+{q:"KCL states that the total current entering a junction equals:",o:["Zero","The supply voltage","The total current leaving the junction","The sum of resistances"],a:2,d:"easy",t:"MCQ"},
+{q:"According to KVL, the algebraic sum of all voltages around a closed loop is:",o:["Equal to the supply voltage","Negative","Zero","Equal to total current"],a:2,d:"easy",t:"MCQ"},
+{q:"In KCL, if 3 A and 5 A enter a node, the current leaving the node is:",o:["2 A","3 A","5 A","8 A"],a:3,d:"easy",t:"Calculation"},
+{q:"KVL requires that the sum of voltage rises equals the sum of:",o:["Current drops","Resistance values","Voltage drops in the same loop","Power dissipations"],a:2,d:"medium",t:"Conceptual"},
+{q:"A loop has a 12 V source, a 4 V drop across R1, and a 3 V drop across R2. Voltage across R3 is:",o:["12 V","7 V","5 V","19 V"],a:2,d:"medium",t:"Calculation"},
+{q:"In a node with currents I1 = 4 A (in), I2 = 1 A (out), I3 = ? (out), KCL gives I3 =",o:["5 A","4 A","3 A","1 A"],a:2,d:"medium",t:"Calculation"},
+{q:"Which law is applied at circuit nodes?",o:["KVL","Faraday's law","KCL","Ohm's law"],a:2,d:"easy",t:"MCQ"},
+{q:"Which law is applied around circuit loops?",o:["KCL","Ohm's law","Fleming's left-hand rule","KVL"],a:3,d:"easy",t:"MCQ"},
+
+// ===================== SECTION 6: SERIES-PARALLEL (MIXED) CIRCUITS =====================
+{q:"A series-parallel circuit is best described as:",o:["Only series connections","Only parallel connections","A combination of series and parallel elements","An AC-only circuit"],a:2,d:"easy",t:"MCQ"},
+{q:"In a multiple-load circuit, loads can be connected:",o:["Only in series","Only in parallel","In series, parallel, or combination","Only with capacitors"],a:2,d:"easy",t:"MCQ"},
+{q:"To find equivalent resistance in a mixed circuit, you should:",o:["Add all resistors directly","Solve only the parallel branches","Combine parallel groups first, then add in series","Subtract smaller from larger"],a:2,d:"medium",t:"Conceptual"},
+{q:"A 6 Ω and 12 Ω resistor are in parallel. Their combination is in series with 4 Ω. Total resistance:",o:["22 Ω","8 Ω","4 Ω","10 Ω"],a:1,d:"hard",t:"Calculation"},
+{q:"In a series-parallel circuit, voltage across parallel branches is:",o:["Different in each branch","The same for all branches in that parallel group","Equal to supply voltage always","Equal to zero"],a:1,d:"medium",t:"Conceptual"},
+
+// ===================== SECTION 7: CAPACITORS =====================
+{q:"What does a capacitor store?",o:["Magnetic energy in a field","Electrical energy in an electric field","Current","Resistance"],a:1,d:"easy",t:"MCQ"},
+{q:"The unit of capacitance is:",o:["Henry","Ohm","Farad","Siemens"],a:2,d:"easy",t:"MCQ"},
+{q:"Which type of capacitor is non-polarized?",o:["Electrolytic","Tantalum","Ceramic","Aluminum"],a:2,d:"easy",t:"MCQ"},
+{q:"What happens if an electrolytic capacitor is installed with reversed polarity?",o:["It charges faster","Nothing changes","Its capacitance doubles","It may overheat and explode"],a:3,d:"easy",t:"MCQ"},
+{q:"Electrolytic capacitors are polarized, meaning they have:",o:["No charge","A specific positive and negative terminal","Variable capacitance","Only AC ratings"],a:1,d:"easy",t:"MCQ"},
+{q:"A discharged capacitor has:",o:["Maximum stored charge","No stored charge","Full voltage across it","High current through it"],a:1,d:"easy",t:"MCQ"},
+{q:"Why are capacitors used in power supply filter circuits?",o:["To amplify voltage","To rectify AC","To smooth voltage ripple","To increase resistance"],a:2,d:"easy",t:"MCQ"},
+{q:"A capacitor filter works by:",o:["Blocking all AC","Storing energy at peaks and releasing it during troughs","Increasing ripple voltage","Converting AC to DC directly"],a:1,d:"medium",t:"MCQ"},
+{q:"In a capacitor filter, increasing load resistance (less current drawn) will:",o:["Decrease ripple","Increase ripple","Have no effect on ripple","Destroy the capacitor"],a:0,d:"medium",t:"MCQ"},
+{q:"Capacitors in series: the total capacitance is:",o:["Sum of individual capacitances","Greater than any single capacitor","Less than the smallest capacitor","Equal to the largest capacitor"],a:2,d:"medium",t:"Conceptual"},
+{q:"Capacitors in parallel: the total capacitance is:",o:["Less than the smallest","Sum of all capacitances","Average of all capacitances","Product of all capacitances"],a:1,d:"medium",t:"Conceptual"},
+{q:"The reactance of a capacitor (XC) at higher frequency:",o:["Increases","Stays the same","Decreases","Becomes zero immediately"],a:2,d:"medium",t:"Conceptual"},
+
+// ===================== SECTION 8: INDUCTORS =====================
+{q:"An inductor stores energy in:",o:["An electric field","A magnetic field","Chemical bonds","Mechanical form"],a:1,d:"easy",t:"MCQ"},
+{q:"The unit of inductance is:",o:["Farad","Ohm","Siemens","Henry"],a:3,d:"easy",t:"MCQ"},
+{q:"Inductors in series: total inductance is:",o:["Less than smallest","Sum of all inductances","Product of all inductances","Average"],a:1,d:"easy",t:"MCQ"},
+{q:"The inductive reactance (XL) increases when frequency:",o:["Decreases","Stays the same","Increases","Becomes zero"],a:2,d:"medium",t:"Conceptual"},
+{q:"The voltage across an inductor is proportional to:",o:["Steady current","Rate of change of current","Applied resistance","Charge stored"],a:1,d:"medium",t:"Conceptual"},
+{q:"In a tank circuit (LC), energy oscillates between:",o:["Resistor and capacitor","Capacitor and inductor","Inductor and battery","Transistor and inductor"],a:1,d:"hard",t:"MCQ"},
+
+// ===================== SECTION 9: AC / DC & WAVEFORMS =====================
+{q:"AC stands for:",o:["Amplified Current","Alternating Current","Applied Current","Absolute Current"],a:1,d:"easy",t:"MCQ"},
+{q:"DC stands for:",o:["Decreasing Current","Direct Current","Differential Current","Displaced Current"],a:1,d:"easy",t:"MCQ"},
+{q:"AC current changes direction:",o:["Never","Only once","Periodically","When voltage drops to zero permanently"],a:2,d:"easy",t:"MCQ"},
+{q:"DC voltage is:",o:["Constantly changing","Sinusoidal","Constant over time","Negative"],a:2,d:"easy",t:"MCQ"},
+{q:"Common US household AC supply voltage and frequency:",o:["120 V, 50 Hz","220 V, 60 Hz","120 V, 60 Hz","240 V, 50 Hz"],a:2,d:"medium",t:"MCQ"},
+{q:"The relationship between frequency (f) and period (T) is:",o:["f = T","f = 1/T","f = T²","f = 2T"],a:1,d:"easy",t:"Formula"},
+{q:"If frequency = 50 Hz, the period is:",o:["50 s","0.02 s","0.05 s","2 s"],a:1,d:"easy",t:"Calculation"},
+{q:"What is frequency?",o:["Amplitude of the signal","Number of cycles per second","Peak-to-peak voltage","Phase angle"],a:1,d:"easy",t:"MCQ"},
+{q:"If frequency increases, the period will:",o:["Increase","Stay the same","Decrease","Become infinite"],a:2,d:"easy",t:"MCQ"},
+{q:"A sinusoidal waveform is an example of what type of waveform?",o:["Uni-directional","Bi-directional","Square wave","DC"],a:1,d:"medium",t:"MCQ"},
+{q:"Uni-directional waveforms always flow in:",o:["Both directions","One direction only","Alternating phases","Opposite directions"],a:1,d:"easy",t:"MCQ"},
+{q:"RMS voltage of a sinusoidal AC signal with peak voltage Vp is:",o:["Vp","Vp × 2","Vp / √2","Vp × √2"],a:2,d:"medium",t:"Formula"},
+{q:"Peak-to-peak voltage is:",o:["Equal to RMS","Twice the peak voltage","Half the peak voltage","Equal to average voltage"],a:1,d:"medium",t:"Conceptual"},
+
+// ===================== SECTION 10: SEMICONDUCTORS =====================
+{q:"Semiconductors have electrical conductivity:",o:["Higher than conductors","Lower than insulators","Between conductors and insulators","Equal to conductors"],a:2,d:"easy",t:"MCQ"},
+{q:"The most common semiconductor material used in electronics is:",o:["Germanium","Carbon","Silicon","Copper"],a:2,d:"easy",t:"MCQ"},
+{q:"Silicon atoms have how many valence electrons?",o:["1","2","4","8"],a:2,d:"easy",t:"MCQ"},
+{q:"A pure (intrinsic) semiconductor has:",o:["Many free electrons","Very few free charge carriers","High conductivity","No atomic bonds"],a:1,d:"easy",t:"MCQ"},
+{q:"What is doping?",o:["Heating a semiconductor","Cooling a semiconductor","Adding impurities to increase conductivity","Removing atoms from crystal"],a:2,d:"easy",t:"MCQ"},
+{q:"N-type semiconductor is made by doping with atoms that have:",o:["3 valence electrons","4 valence electrons","5 valence electrons","6 valence electrons"],a:2,d:"medium",t:"MCQ"},
+{q:"In an N-type semiconductor, the majority carriers are:",o:["Holes","Ions","Protons","Electrons"],a:3,d:"easy",t:"MCQ"},
+{q:"In an N-type semiconductor, the minority carriers are:",o:["Electrons","Protons","Holes","Neutrons"],a:2,d:"medium",t:"MCQ"},
+{q:"P-type semiconductor is formed by doping with atoms having:",o:["5 valence electrons","3 valence electrons","4 valence electrons","2 valence electrons"],a:1,d:"medium",t:"MCQ"},
+{q:"In P-type semiconductor, the majority carriers are:",o:["Electrons","Neutrons","Protons","Holes"],a:3,d:"easy",t:"MCQ"},
+{q:"A 'hole' in semiconductor physics is:",o:["A physical hole in the crystal","A free electron","The absence of an electron in a covalent bond","A positive ion"],a:2,d:"medium",t:"MCQ"},
+{q:"Examples of donor atoms (for N-type doping) include:",o:["Boron and Gallium","Phosphorus, Arsenic, Antimony","Silicon and Germanium","Carbon and Nitrogen"],a:1,d:"hard",t:"MCQ"},
+{q:"Examples of acceptor atoms (for P-type doping) include:",o:["Phosphorus and Arsenic","Silicon and Carbon","Boron and Gallium","Antimony and Bismuth"],a:2,d:"hard",t:"MCQ"},
+{q:"What happens to the resistance of a semiconductor as temperature increases?",o:["Increases","Stays constant","Decreases","Becomes infinite"],a:2,d:"medium",t:"MCQ"},
+{q:"A characteristic of a good insulator is:",o:["Many free electrons","Low energy gap","Large energy gap between valence and conduction bands","High conductivity"],a:2,d:"medium",t:"MCQ"},
+{q:"The depletion region in a P-N junction is formed by:",o:["Applied forward voltage","Majority carriers diffusing and combining near the junction","The AC signal","External magnetic fields"],a:1,d:"hard",t:"Conceptual"},
+
+// ===================== SECTION 11: DIODES =====================
+{q:"A diode allows current to flow in:",o:["Both directions equally","Neither direction","One direction only","Only when AC is applied"],a:2,d:"easy",t:"MCQ"},
+{q:"In a forward-biased diode, current flows from:",o:["Cathode to anode","Anode to cathode","High resistance to low resistance","Negative terminal to positive"],a:1,d:"easy",t:"MCQ"},
+{q:"The typical forward voltage drop of a silicon diode is approximately:",o:["0.1 V","0.3 V","0.7 V","1.4 V"],a:2,d:"easy",t:"MCQ"},
+{q:"In a reverse-biased diode, leakage current is caused by:",o:["Majority carriers","Diffusion current","Minority carriers","Forward bias voltage"],a:2,d:"medium",t:"MCQ"},
+{q:"Which component is used as the primary element for rectification?",o:["Transistor","Diode","Capacitor","Resistor"],a:1,d:"easy",t:"MCQ"},
+{q:"The 'hole' in a semiconductor crystal can be described as:",o:["A proton in the crystal","A free electron","The absence of an electron in a covalent bond","A positive ion"],a:2,d:"medium",t:"MCQ"},
+{q:"The anode of a diode is the:",o:["Negative terminal","P-type side","N-type side","Cathode side"],a:1,d:"easy",t:"MCQ"},
+{q:"To identify a diode's leads, you can use:",o:["A voltmeter only","An ohmmeter or multimeter","A wattmeter","An oscilloscope only"],a:1,d:"easy",t:"MCQ"},
+{q:"The term 'bias' in electronics refers to:",o:["AC signal applied to the circuit","The application of DC voltage to set operating conditions","The frequency of the signal","The power supply voltage"],a:1,d:"medium",t:"MCQ"},
+{q:"In a P-N junction under reverse bias:",o:["Heavy current flows","The depletion region widens","The depletion region narrows","Forward current increases"],a:1,d:"hard",t:"Conceptual"},
+{q:"The Zener diode is primarily used for:",o:["Rectification","Amplification","Voltage regulation","Signal modulation"],a:2,d:"medium",t:"MCQ"},
+
+// ===================== SECTION 12: RECTIFIERS & POWER SUPPLIES =====================
+{q:"A half-wave rectifier conducts during what percentage of the AC cycle?",o:["100%","75%","50%","25%"],a:2,d:"easy",t:"MCQ"},
+{q:"A full-wave rectifier uses how many diodes minimum?",o:["1","2","4","6"],a:1,d:"easy",t:"MCQ"},
+{q:"A bridge rectifier uses how many diodes?",o:["1","2","3","4"],a:3,d:"easy",t:"MCQ"},
+{q:"What is the main advantage of a bridge rectifier over a full-wave center-tap rectifier?",o:["It needs fewer diodes","It does not require a center-tapped transformer","It has lower ripple","It operates at lower voltage"],a:1,d:"medium",t:"MCQ"},
+{q:"The primary function of a filter circuit in a power supply is to:",o:["Amplify DC output","Increase the ripple voltage","Reduce ripple voltage in DC output","Convert DC back to AC"],a:2,d:"easy",t:"MCQ"},
+{q:"The purpose of an RC filter in a power supply is to:",o:["Increase voltage","Provide additional smoothing of DC voltage","Convert AC to DC","Amplify current"],a:1,d:"medium",t:"MCQ"},
+{q:"A voltage doubler circuit produces:",o:["Exactly half the peak input voltage","Exactly twice the peak input voltage","The same as the peak input voltage","Four times the peak input voltage"],a:1,d:"medium",t:"MCQ"},
+{q:"Voltage multipliers are generally used in applications requiring:",o:["High voltage and high current","High voltage and low current","Low voltage and high current","Low voltage and low current"],a:1,d:"medium",t:"MCQ"},
+{q:"The positive end of the load in a rectifier circuit contacts the:",o:["Anode","Cathode","Ground","Neutral"],a:1,d:"hard",t:"Conceptual"},
+{q:"What causes low output voltage in a power supply? (most likely cause)",o:["Excessive load current or defective components","Too many filter capacitors","Transformer with too many turns","Reverse-biased diode in forward operation"],a:0,d:"medium",t:"Troubleshooting"},
+{q:"A PPTC (resettable fuse) in a power supply acts as:",o:["A voltage regulator","A self-healing fuse that resets after fault clears","A permanent fuse","A noise filter"],a:1,d:"hard",t:"MCQ"},
+{q:"In a power supply block diagram, if the power supply fails, which circuits are affected?",o:["Only the final output stage","Only the input stage","All circuits powered by it","None, they have backup"],a:2,d:"medium",t:"Conceptual"},
+
+// ===================== SECTION 13: TRANSISTORS (BJT) =====================
+{q:"A BJT (Bipolar Junction Transistor) has how many regions/terminals?",o:["2","3","4","5"],a:1,d:"easy",t:"MCQ"},
+{q:"The three terminals of a BJT are:",o:["Gate, Drain, Source","Anode, Cathode, Grid","Emitter, Base, Collector","Input, Output, Ground"],a:2,d:"easy",t:"MCQ"},
+{q:"In an NPN transistor, the majority carriers in the emitter are:",o:["Holes","Protons","Electrons","Ions"],a:2,d:"medium",t:"MCQ"},
+{q:"For a silicon NPN transistor to be forward-biased at the base-emitter junction, VBE must be approximately:",o:["0 V","0.3 V","0.7 V","1.4 V"],a:2,d:"medium",t:"MCQ"},
+{q:"A transistor amplifier operates in the active region when the base-emitter junction is forward-biased and collector-base is:",o:["Also forward-biased","Open","Reverse-biased","Short-circuited"],a:2,d:"medium",t:"MCQ"},
+{q:"The current gain (β) of a BJT is defined as:",o:["IC / IB","IB / IC","IC / IE","IE / IC"],a:0,d:"medium",t:"Formula"},
+{q:"If β = 100 and IB = 0.05 mA, what is IC?",o:["2 mA","5 mA","0.5 mA","50 mA"],a:1,d:"medium",t:"Calculation"},
+{q:"A transistor in saturation has:",o:["Large IC, small IB","IC ≈ 0","Both junctions forward-biased","Only emitter junction forward-biased"],a:2,d:"hard",t:"Conceptual"},
+{q:"A transistor in cutoff has:",o:["Maximum current flow","Both junctions reverse-biased or zero-biased","Emitter junction forward-biased only","IC = β × IB"],a:1,d:"hard",t:"Conceptual"},
+{q:"The common-emitter amplifier configuration provides:",o:["Voltage gain and current gain, with phase inversion","Voltage gain only","Current gain only, no phase inversion","Unity gain"],a:0,d:"medium",t:"MCQ"},
+{q:"Back EMF in a DC motor:",o:["Increases armature current","Acts in the same direction as supply voltage","Opposes supply voltage and regulates armature current","Has no effect on motor speed"],a:2,d:"hard",t:"Conceptual"},
+
+// ===================== SECTION 14: FIELD EFFECT TRANSISTORS (FET/MOSFET) =====================
+{q:"The three terminals of a JFET are:",o:["Emitter, Base, Collector","Gate, Drain, Source","Anode, Cathode, Grid","Positive, Negative, Ground"],a:1,d:"easy",t:"MCQ"},
+{q:"A JFET is a ________-controlled device:",o:["Current","Power","Voltage","Resistance"],a:2,d:"medium",t:"MCQ"},
+{q:"The input impedance of a FET compared to a BJT is:",o:["Much lower","About the same","Much higher","Negligible"],a:2,d:"medium",t:"Conceptual"},
+{q:"An N-channel JFET has majority carriers in the channel of:",o:["Holes","Protons","Electrons","Ions"],a:2,d:"medium",t:"MCQ"},
+{q:"Pinch-off in a JFET refers to:",o:["Physical breakage","The gate-source voltage that stops drain current","Maximum current condition","The drain-source resistance becoming zero"],a:1,d:"hard",t:"Conceptual"},
+{q:"A MOSFET differs from a JFET because its gate is:",o:["A PN junction","A metal contact","Insulated by a thin oxide layer","Directly connected to the channel"],a:2,d:"medium",t:"MCQ"},
+{q:"An enhancement-mode MOSFET is also called:",o:["Normally-ON MOSFET","Normally-OFF MOSFET","Depletion MOSFET","JFET variant"],a:1,d:"medium",t:"MCQ"},
+{q:"A depletion-mode MOSFET is called:",o:["Normally-OFF MOSFET","Normally-ON MOSFET","Enhancement MOSFET","N-channel FET only"],a:1,d:"medium",t:"MCQ"},
+{q:"CMOS uses:",o:["One MOSFET","Two identical MOSFETs","Two complementary MOSFETs","A BJT and a MOSFET"],a:2,d:"medium",t:"MCQ"},
+{q:"The key advantage of CMOS design is:",o:["High power consumption","Very low power consumption","High voltage operation","Fast switching at high power"],a:1,d:"medium",t:"MCQ"},
+{q:"In a MOSFET common-source amplifier, the gain is approximately:",o:["+gm×RD","−gm×RD","gm/RD","RD/gm"],a:1,d:"hard",t:"Formula"},
+{q:"A source-follower (common-drain) amplifier has a voltage gain:",o:["Much greater than 1","Equal to gm×RD","Slightly less than 1","Equal to −1"],a:2,d:"hard",t:"Conceptual"},
+{q:"The UJT (Uni Junction Transistor) is useful in:",o:["Power amplifiers","Linear amplifiers","Oscillator circuits due to its negative resistance","High-frequency RF circuits"],a:2,d:"hard",t:"MCQ"},
+{q:"The threshold voltage VGS(th) of an enhancement MOSFET is:",o:["The maximum operating voltage","The minimum gate-source voltage required to form the channel","The drain-source breakdown voltage","Zero always"],a:1,d:"medium",t:"Conceptual"},
+{q:"MOSFETs used as switches operate in which two regions?",o:["Active and saturation","Triode (ON) and cutoff (OFF)","Linear and non-linear","Enhancement and depletion"],a:1,d:"medium",t:"MCQ"},
+
+// ===================== SECTION 15: AMPLIFIERS =====================
+{q:"Amplifier gain (A) is defined as:",o:["Input signal / Output signal","Output signal / Input signal","Supply voltage / Input","Output power × Input power"],a:1,d:"easy",t:"Formula"},
+{q:"If a 1 V input produces a 50 V output, the voltage gain is:",o:["0.02","50","51","−50"],a:1,d:"easy",t:"Calculation"},
+{q:"There are three types of amplifier gain. They are:",o:["Voltage, Current, Power","Small, Medium, Large","Class A, B, C","Linear, Digital, RF"],a:0,d:"easy",t:"MCQ"},
+{q:"Power gain in decibels (dB) uses which type of logarithm?",o:["Natural log (ln)","Log base 2","Log base 10","Log base 5"],a:2,d:"medium",t:"MCQ"},
+{q:"A Class A amplifier conducts during:",o:["180° of the input cycle","90° of the input cycle","The full 360° of the input cycle","Only positive half cycles"],a:2,d:"medium",t:"MCQ"},
+{q:"Class A amplifiers have which main disadvantage?",o:["High distortion","Very low input resistance","Low efficiency and large power loss as heat","Phase inversion of signal"],a:2,d:"medium",t:"MCQ"},
+{q:"A Class B amplifier applies bias:",o:["At midpoint of active region","At saturation","With no DC bias (transistor conducts only when signal overcomes VBE)","With maximum forward bias"],a:2,d:"medium",t:"MCQ"},
+{q:"Crossover distortion occurs in Class B amplifiers because:",o:["Gain is too high","Near zero-crossing, neither transistor is turned on, leaving a gap","The transistor overheats","Feedback is applied"],a:1,d:"medium",t:"Conceptual"},
+{q:"A Class AB amplifier uses a small forward bias to:",o:["Increase output power","Eliminate crossover distortion","Reduce efficiency","Increase frequency response"],a:1,d:"medium",t:"MCQ"},
+{q:"Class AB is the most popular class for high-power audio work because it offers:",o:["Maximum efficiency","Minimum distortion with reasonable efficiency","Zero distortion","100% efficiency"],a:1,d:"medium",t:"MCQ"},
+{q:"Class C amplifiers are biased:",o:["At the middle of the active region","At cutoff","Beyond cutoff","At saturation"],a:2,d:"medium",t:"MCQ"},
+{q:"Class C amplifiers are used at:",o:["Audio frequencies","DC frequencies only","Radio frequencies (RF)","Video frequencies"],a:2,d:"medium",t:"MCQ"},
+{q:"The theoretical efficiency of a Class B amplifier is approximately:",o:["25%","50%","78.5%","100%"],a:2,d:"hard",t:"MCQ"},
+{q:"Class D (switch-mode) amplifiers achieve efficiency as high as:",o:["25%","50%","78.5%","~95%"],a:3,d:"medium",t:"MCQ"},
+{q:"A Class D amplifier uses which signal technique?",o:["AM modulation","Frequency modulation","Pulse-Width Modulation (PWM)","Phase-shift keying"],a:2,d:"medium",t:"MCQ"},
+{q:"Capacitive coupling in amplifiers:",o:["Passes DC components to the next stage","Blocks DC and passes AC signals","Reduces gain to unity","Converts AC to DC"],a:1,d:"medium",t:"Conceptual"},
+{q:"Direct coupling is used in amplifiers that must respond to:",o:["High frequencies only","DC (0 Hz) signals","Narrow band frequencies","RF signals"],a:1,d:"medium",t:"MCQ"},
+{q:"A tank circuit in a Class C amplifier restores:",o:["Rectangular waves","Complex audio waveforms","Sine wave output","PWM signals"],a:2,d:"hard",t:"MCQ"},
+{q:"A small-signal amplifier is used for:",o:["High power output to loudspeakers","Driving motors","Amplifying tiny voltages from sensors with low noise","Rectifying AC"],a:2,d:"easy",t:"MCQ"},
+{q:"A large-signal (power) amplifier is designed to:",o:["Process very weak signals","Deliver high power to a load like a loudspeaker","Provide unity gain","Operate only at RF frequencies"],a:1,d:"easy",t:"MCQ"},
+{q:"FET amplifiers have higher input impedance than BJT amplifiers because:",o:["They use more transistors","The gate is insulated or reverse-biased, resulting in no gate current","They operate at higher supply voltage","They have more gain"],a:1,d:"medium",t:"Conceptual"},
+{q:"In amplifier design, 'bias point' determines:",o:["The output power only","The class of operation (A, B, AB, C)","The supply voltage","The load resistance"],a:1,d:"medium",t:"Conceptual"},
+
+// ===================== SECTION 16: DC MOTORS =====================
+{q:"A DC generator converts:",o:["Electrical to mechanical energy","Chemical to electrical energy","Mechanical to electrical energy","Thermal to electrical energy"],a:2,d:"easy",t:"MCQ"},
+{q:"A DC motor converts:",o:["Mechanical to electrical energy","Chemical to electrical energy","Electrical to mechanical energy","Thermal to electrical energy"],a:2,d:"easy",t:"MCQ"},
+{q:"Fleming's left-hand rule gives the direction of:",o:["Induced EMF","Current flow only","Force on a current-carrying conductor in a magnetic field","Magnetic field direction"],a:2,d:"medium",t:"MCQ"},
+{q:"In a DC motor, the commutator's function is to:",o:["Generate AC","Step up voltage","Collect current from armature and pass it to the external load","Store magnetic energy"],a:2,d:"medium",t:"MCQ"},
+{q:"The force on a current-carrying conductor in a magnetic field is given by F =",o:["B × V","BIl","B/I","I²R"],a:1,d:"medium",t:"Formula"},
+{q:"Back EMF in a DC motor acts:",o:["In the same direction as applied voltage","To destroy the motor","To oppose the applied voltage","To increase armature current"],a:2,d:"medium",t:"Conceptual"},
+{q:"In a DC shunt motor, field winding and armature winding are connected:",o:["In series","In parallel","Only through the commutator","In a bridge configuration"],a:1,d:"medium",t:"MCQ"},
+{q:"A DC shunt motor is also called a constant _____ motor:",o:["Speed","Torque","Power","Flux"],a:3,d:"hard",t:"MCQ"},
+{q:"In a DC series motor, field winding is connected:",o:["In parallel with armature","Separately from armature","In series with armature","Via a transformer"],a:2,d:"medium",t:"MCQ"},
+{q:"Voltage equation of a DC motor: V = Eb + Ia × Ra means:",o:["Supply voltage equals back EMF plus armature voltage drop","Back EMF equals supply voltage","Armature resistance is zero","Supply voltage is always zero"],a:0,d:"medium",t:"Formula"},
+
+// ===================== SECTION 17: AC MOTORS =====================
+{q:"AC motors are preferred over DC motors primarily because:",o:["They require a rectifier","They need brushes","They use AC directly without a rectifier and most don't need brushes","They operate only at fixed speeds"],a:2,d:"medium",t:"MCQ"},
+{q:"The disadvantage of AC induction motors in control systems is:",o:["They require brushes","They are too expensive","They are by nature constant speed and difficult to speed-control","They require high starting voltage"],a:2,d:"medium",t:"MCQ"},
+{q:"In an induction motor, the rotor gets its power by:",o:["Direct electrical contact","Mechanical gears","Electromagnetic induction (no physical contact needed)","Permanent magnets"],a:2,d:"medium",t:"MCQ"},
+{q:"A synchronous motor rotates at:",o:["Variable speed depending on load","Exactly the speed of the rotating magnetic field (no slip)","Half the line frequency","Twice the rotor frequency"],a:1,d:"medium",t:"MCQ"},
+{q:"A universal motor can be powered by:",o:["Only AC","Only DC","Both AC and DC","Neither AC nor DC"],a:2,d:"easy",t:"MCQ"},
+{q:"To control the speed of an AC motor, you must change:",o:["Only the voltage","Only the current","Frequency (and voltage)","Only the load resistance"],a:2,d:"medium",t:"Conceptual"},
+{q:"V/Hz control of an AC motor means:",o:["Voltage and frequency are kept constant","Voltage is kept inversely proportional to frequency","Voltage is proportional to frequency","Only voltage is adjusted"],a:2,d:"hard",t:"MCQ"},
+{q:"A stepper motor advances by a fixed angle for each:",o:["Revolution","Voltage spike","Electrical pulse","Second"],a:2,d:"medium",t:"MCQ"},
+
+// ===================== SECTION 18: TEST EQUIPMENT =====================
+{q:"What does an oscilloscope primarily measure?",o:["Resistance over time","Current over time","Voltage over time","Power spectrum"],a:2,d:"easy",t:"MCQ"},
+{q:"What is shown on an oscilloscope screen?",o:["Resistance graph","Current waveform only","Voltage waveform (signal over time)","Frequency spectrum only"],a:2,d:"easy",t:"MCQ"},
+{q:"Which oscilloscope control adjusts the vertical size (amplitude) of the waveform?",o:["Time/div","Trigger level","Frequency control","Volts/div"],a:3,d:"easy",t:"MCQ"},
+{q:"Which oscilloscope control adjusts the horizontal (time) scale?",o:["Volts/div","Time/div","Trigger holdoff","Vertical position"],a:1,d:"easy",t:"MCQ"},
+{q:"A Digital Storage Oscilloscope (DSO) stores signals:",o:["On magnetic tape","In analog form","Digitally in memory","On paper printout"],a:2,d:"medium",t:"MCQ"},
+{q:"What is the main function of a digital multimeter (DMM)?",o:["Display waveforms","Store electrical signals","Measure electrical values (V, I, R)","Generate test signals"],a:2,d:"easy",t:"MCQ"},
+{q:"A digital multimeter can measure:",o:["Voltage only","Voltage and current only","Voltage, current, and resistance","Only AC voltage"],a:2,d:"easy",t:"MCQ"},
+
+// ===================== SECTION 19: TOOLS & PRACTICAL =====================
+{q:"Which hand tool is safest to use near live electrical circuits due to its insulated handle?",o:["Wire cutter","Pliers","Insulated screwdriver","Soldering iron"],a:2,d:"easy",t:"MCQ"},
+{q:"Which tool is used to remove insulation from wires?",o:["Pliers","Wire stripper","Soldering iron","Wire cutter"],a:1,d:"easy",t:"MCQ"},
+{q:"Which tool is used to cut wires?",o:["Wire stripper","Pliers","Wire cutter","Screwdriver"],a:2,d:"easy",t:"MCQ"},
+{q:"Which hand tool is used to bend wire?",o:["Wire stripper","Screwdriver","Soldering iron","Pliers"],a:3,d:"easy",t:"MCQ"},
+{q:"A breadboard is used for:",o:["Permanent circuit assembly","Testing and prototyping circuits without soldering","Manufacturing PCBs","Measuring resistance"],a:1,d:"easy",t:"MCQ"},
+{q:"A PCB (Printed Circuit Board) is used for:",o:["Temporary prototyping only","Permanently mounting and connecting electronic components","Testing circuit resistance","Generating AC signals"],a:1,d:"easy",t:"MCQ"},
+{q:"The purpose of soldering in electronics is to:",o:["Test components","Create a temporary connection","Create a permanent electrical and mechanical connection between components","Measure voltage"],a:2,d:"easy",t:"MCQ"},
+{q:"A stripboard (Veroboard) is:",o:["A type of PCB with pre-drilled strips for prototyping","A test instrument","A motor controller","A type of capacitor"],a:0,d:"medium",t:"MCQ"},
+
+// ===================== SECTION 20: RESISTORS & PASSIVE COMPONENTS =====================
+{q:"The standard color code band for a resistor is read from:",o:["Right to left always","Left to right starting from the band closest to one end","Middle outward","Any order"],a:1,d:"medium",t:"MCQ"},
+{q:"A potentiometer is a:",o:["Fixed resistor","Variable resistor with three terminals","Capacitor type","Inductance sensor"],a:1,d:"easy",t:"MCQ"},
+{q:"A rheostat is a:",o:["Variable resistor with two terminals used for current control","Fixed resistor","Capacitor","Diode type"],a:0,d:"medium",t:"MCQ"},
+{q:"An LDR (Light Dependent Resistor) changes resistance based on:",o:["Temperature","Pressure","Light intensity","Magnetic field"],a:2,d:"easy",t:"MCQ"},
+{q:"A thermistor changes resistance based on:",o:["Light","Temperature","Voltage","Current"],a:1,d:"easy",t:"MCQ"},
+{q:"When should a replacement resistor have a HIGHER power rating than the original?",o:["Never; use exact rating only","Always to improve safety","When exact replacement is unavailable and higher rating is safer","When the circuit operates at lower voltage"],a:2,d:"hard",t:"Troubleshooting"},
+{q:"The tolerance of a resistor indicates:",o:["Its exact resistance value","The allowable variation from the nominal resistance value","Its power handling capability","Its temperature coefficient"],a:1,d:"medium",t:"Conceptual"},
+
+// ===================== SECTION 21: HISTORY & EVOLUTION =====================
+{q:"J.J. Thomson discovered the electron in approximately:",o:["1850","1880","1899","1920"],a:2,d:"medium",t:"History"},
+{q:"Cathode rays in early vacuum tubes are:",o:["Streams of positive protons","Electromagnetic waves","Streams of negatively charged electrons","Radio waves"],a:2,d:"medium",t:"History"},
+{q:"Lee De Forest's audion vacuum tube (1906) was used to:",o:["Generate X-rays","Amplify audio/radio signals","Measure current","Store electrical charge"],a:1,d:"medium",t:"History"},
+{q:"The first crystal radio detector used what material as the detecting element?",o:["Silicon","Copper","Galena (lead sulfide)","Germanium"],a:2,d:"hard",t:"History"},
+{q:"The first commercial radio broadcasting station KDKA began operations in:",o:["1910 in New York","1920 in Pittsburgh","1930 in Chicago","1946 in Los Angeles"],a:1,d:"medium",t:"History"},
+{q:"ENIAC, the first large-scale electronic digital computer, was dedicated in:",o:["1941","1944","1946","1950"],a:2,d:"medium",t:"History"},
+{q:"The first transistor was made from which semiconductor material?",o:["Silicon","Carbon","Germanium","Gallium Arsenide"],a:2,d:"medium",t:"History"},
+{q:"The three inventors of the transistor who shared the 1956 Nobel Prize were:",o:["Kilby, Noyce, and Shockley","Bardeen, Brattain, and Shockley","Tesla, Edison, and Marconi","De Forest, Pickard, and Thomson"],a:1,d:"hard",t:"History"},
+
+// ===================== SECTION 22: APPLIED / TROUBLESHOOTING =====================
+{q:"An open circuit means:",o:["Short circuit is present","The circuit loop is broken and no current flows","Maximum current flows","Resistance is zero"],a:1,d:"easy",t:"Conceptual"},
+{q:"A short circuit means:",o:["The circuit is broken","An unintended zero-resistance path exists","Resistance is at maximum","The fuse is intact"],a:1,d:"easy",t:"Conceptual"},
+{q:"When testing a diode with an ohmmeter in forward bias, you expect:",o:["High resistance","Low resistance","Infinite resistance","Zero voltage"],a:1,d:"medium",t:"Troubleshooting"},
+{q:"A power supply output voltage is low. Which is the MOST likely cause?",o:["Filter capacitor is too large","All diodes are working correctly","Excessive load current or defective component","Power switch is ON"],a:2,d:"medium",t:"Troubleshooting"},
+{q:"When replacing a faulty resistor, the replacement should have a power rating:",o:["Half the original","Equal to or greater than the original","Always lower","Any rating is fine"],a:1,d:"medium",t:"Troubleshooting"},
+{q:"A component-level repair requires the technician to:",o:["Replace the entire PCB","Identify and replace individual faulty parts using a schematic","Only measure supply voltage","Disconnect all power and wait"],a:1,d:"medium",t:"Troubleshooting"},
+{q:"If a fuse blows in a power supply:",o:["Only one output voltage drops","None of the voltages can be supplied to the other circuits","The filter capacitors fail","The transformer is undamaged only"],a:1,d:"medium",t:"Troubleshooting"},
+{q:"To check if a capacitor is defective in a filter circuit, you would:",o:["Check if ripple voltage increases","Measure DC resistance across it at high voltage","Short it out and observe","Replace all components"],a:0,d:"hard",t:"Troubleshooting"},
+
+// ===================== SECTION 23: ADVANCED MCQ =====================
+{q:"Efficiency (η) of a power amplifier is defined as:",o:["Pout / Pdc × 100%","Pdc / Pout × 100%","Pin / Pout × 100%","Pout × Pdc"],a:0,d:"medium",t:"Formula"},
+{q:"The theoretical maximum efficiency of a Class A amplifier driven to full output is:",o:["10%","25%","50%","78.5%"],a:1,d:"hard",t:"MCQ"},
+{q:"Transconductance (gm) of a FET is defined as:",o:["VDS / ID","ΔID / ΔVGS","ΔVGS / ΔID","ID × VGS"],a:1,d:"hard",t:"Formula"},
+{q:"In a source follower (MOSFET), if RS || RL >> 1/gm, the voltage gain Av is approximately:",o:["−gm×RD","0","gm×RD","≈ 1"],a:3,d:"hard",t:"Conceptual"},
+{q:"The common-gate MOSFET amplifier has:",o:["High input resistance","Inverting output","Low input resistance (≈ 1/gm)","Voltage gain less than 1"],a:2,d:"hard",t:"MCQ"},
+{q:"What does a Zobel circuit in a switch-mode amplifier output filter compensate for?",o:["Transistor gain variation","Loudspeaker impedance variation with frequency","Power supply ripple","Crossover distortion"],a:1,d:"hard",t:"MCQ"},
+{q:"In a common-source MOSFET amplifier, adding a source resistor RS (not bypassed) will:",o:["Increase voltage gain","Have no effect on gain","Reduce voltage gain (source degeneration)","Increase input impedance only"],a:2,d:"hard",t:"Conceptual"},
+{q:"Vector drives in AC motor control independently control:",o:["Only speed","Flux-producing and torque-producing current components","Frequency and resistance","Voltage and power only"],a:1,d:"hard",t:"MCQ"},
+{q:"A voltage divider using R1 and R2 in series gives output voltage Vout across R2 as:",o:["Vs × (R1/(R1+R2))","Vs × (R2/(R1+R2))","Vs × (R1+R2)/R2","Vs / R1"],a:1,d:"medium",t:"Formula"},
+{q:"Which DC motor type is called 'constant flux' motor?",o:["Series motor","Compound motor","Shunt motor","Separately excited motor"],a:2,d:"hard",t:"MCQ"},
+{q:"PWM (Pulse Width Modulation) is used in Class D amplifiers to:",o:["Filter the signal","Represent the analog signal as a series of variable-width pulses","Convert DC to AC directly","Generate a sine wave only"],a:1,d:"medium",t:"Conceptual"},
+{q:"The depletion region in a reverse-biased P-N junction:",o:["Narrows","Disappears","Widens","Has maximum current"],a:2,d:"medium",t:"Conceptual"},
+{q:"Transformer coupling in amplifiers provides:",o:["DC blocking and impedance matching","Only DC passing","Frequency doubling","Signal inversion always"],a:0,d:"medium",t:"MCQ"},
+{q:"The turns ratio of a transformer with 100 primary and 10 secondary turns is:",o:["10","0.1","100","1"],a:0,d:"medium",t:"Calculation"},
+{q:"If transformer turns ratio = 10, the impedance ratio is:",o:["10","20","100","1000"],a:2,d:"hard",t:"Calculation"},
+{q:"In a CMOS inverter, when input is HIGH (= VDD):",o:["Both transistors conduct","N-channel ON, P-channel OFF → output LOW","P-channel ON, N-channel OFF → output HIGH","Output is HIGH"],a:1,d:"hard",t:"MCQ"},
+
+// ===================== SECTION 24: ADDITIONAL EXAM-STYLE QUESTIONS =====================
+{q:"What is the total current in a parallel circuit with branches of 2 A, 3 A, and 5 A?",o:["5 A","10 A","6 A","15 A"],a:1,d:"easy",t:"Calculation"},
+{q:"Kirchhoff's Current Law at a node: If 6 A enters and 2 A and 1 A leave through two branches, the remaining branch current is:",o:["3 A","7 A","9 A","1 A"],a:0,d:"medium",t:"Calculation"},
+{q:"A circuit has three resistors in series: 10 Ω, 20 Ω, and 30 Ω connected to 60 V. Current in the circuit is:",o:["0.5 A","1 A","2 A","60 A"],a:1,d:"medium",t:"Calculation"},
+{q:"Using the voltage divider rule, voltage across 30 Ω in the above circuit (10+20+30 Ω, 60 V supply) is:",o:["10 V","20 V","30 V","60 V"],a:2,d:"medium",t:"Calculation"},
+{q:"Three resistors 6 Ω, 12 Ω, and 4 Ω are in parallel. The total conductance is:",o:["0.1667 + 0.0833 + 0.25 = 0.5 S","0.05 S","22 S","0.1 S"],a:0,d:"hard",t:"Calculation"},
+{q:"A sinusoidal voltage has a peak value of 170 V. Its RMS value is approximately:",o:["170 V","240 V","120 V","85 V"],a:2,d:"medium",t:"Calculation"},
+{q:"In a series RLC circuit at resonance, the total impedance is:",o:["Maximum","Zero","Equal only to resistance R","Infinite"],a:2,d:"hard",t:"Conceptual"},
+{q:"Which of these is an example of a small-signal amplifier?",o:["Audio power amplifier driving speakers","RF power transmitter","Preamplifier for a microphone","Motor speed controller"],a:2,d:"easy",t:"MCQ"},
+{q:"What is the gain of an amplifier with an input of 5 mV and output of 500 mV?",o:["0.01","10","100","2500"],a:2,d:"easy",t:"Calculation"},
+{q:"In the voltage equation of a DC motor V = Eb + Ia×Ra, if V = 220 V, Ia = 10 A, Ra = 2 Ω, then Eb =",o:["200 V","220 V","240 V","22 V"],a:0,d:"hard",t:"Calculation"},
+{q:"An induction motor runs on single-phase and will _____ if one phase is lost in a three-phase motor:",o:["Stop immediately","Continue to run with some vibration and increased current","Speed up","Reverse direction"],a:1,d:"hard",t:"MCQ"},
+{q:"A P-channel enhancement MOSFET requires what gate voltage polarity to turn ON?",o:["Positive gate voltage","Zero gate voltage","Negative gate voltage","Any polarity works"],a:2,d:"hard",t:"MCQ"},
+{q:"Which type of feedback reduces distortion and improves bandwidth in amplifiers?",o:["Positive feedback","Negative feedback","No feedback","Direct coupling"],a:1,d:"medium",t:"Conceptual"},
+{q:"The ideal op-amp has:",o:["Finite gain, low input impedance","Infinite gain, infinite input impedance, zero output impedance","Finite input impedance and finite gain","Low gain, high output impedance"],a:1,d:"medium",t:"MCQ"},
+{q:"An inverting op-amp amplifier with RF = 100 kΩ and Rin = 10 kΩ has voltage gain:",o:["+10","-10","+100","-1"],a:1,d:"medium",t:"Calculation"},
+{q:"A non-inverting op-amp amplifier with R1 = 10 kΩ and R2 = 90 kΩ has voltage gain:",o:["−10","9","10","−9"],a:2,d:"medium",t:"Calculation"},
+
+];
+
+// ===================================================================
+// STATE
+// ===================================================================
+let questions = [];
+let current = 0;
+let answers = {};  // index → chosen option index or -1 (skipped)
+let correct = 0;
+let wrong = 0;
+let total = 0;
+let wrongList = [];
+
+// ===================================================================
+// UTILS
+// ===================================================================
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ===================================================================
+// PREPARE QUESTIONS
+// ===================================================================
+function prepareQuestions(raw) {
+  return shuffle(raw).map(q => {
+    // Randomize answer order
+    const indices = q.o.map((_, i) => i);
+    const shuffledIdx = shuffle(indices);
+    const newOptions = shuffledIdx.map(i => q.o[i]);
+    const newCorrect = shuffledIdx.indexOf(q.a);
+    return {
+      text: q.q,
+      options: newOptions,
+      correct: newCorrect,
+      diff: q.d,
+      type: q.t
+    };
+  });
+}
+
+// ===================================================================
+// START QUIZ
+// ===================================================================
+function startQuiz() {
+  questions = prepareQuestions(RAW_QUESTIONS);
+  total = questions.length;
+  current = 0;
+  answers = {};
+  correct = 0;
+  wrong = 0;
+  wrongList = [];
+
+  document.getElementById('qTotal').textContent = total;
+  document.getElementById('totalQNum').textContent = RAW_QUESTIONS.length;
+
+  updateScoreDisplay();
+  renderQuestion();
+  showScreen('quizScreen');
+}
+
+// ===================================================================
+// RENDER QUESTION
+// ===================================================================
+function renderQuestion() {
+  const q = questions[current];
+  if (!q) return;
+
+  // Header
+  document.getElementById('qNum').textContent = current + 1;
+  document.getElementById('qTotal').textContent = total;
+  updateProgress();
+
+  // Diff badge
+  const diffBadge = document.getElementById('qDiffBadge');
+  diffBadge.textContent = q.diff.charAt(0).toUpperCase() + q.diff.slice(1);
+  diffBadge.className = 'q-badge ' + q.diff;
+
+  // Type badge
+  document.getElementById('qTypeBadge').textContent = q.type;
+
+  // Question text
+  document.getElementById('qText').textContent = q.text;
+
+  // Options
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const labels = ['A', 'B', 'C', 'D'];
+  const answered = answers.hasOwnProperty(current);
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-label">${labels[i]}</span><span>${opt}</span>`;
+    btn.dataset.idx = i;
+    btn.setAttribute('aria-label', `Option ${labels[i]}: ${opt}`);
+
+    if (answered) {
+      btn.disabled = true;
+      const chosen = answers[current];
+      if (i === q.correct) btn.classList.add('correct-ans');
+      else if (i === chosen && chosen !== q.correct) btn.classList.add('wrong-ans');
+      else btn.classList.add('disabled-opt');
+    } else {
+      btn.addEventListener('click', () => selectAnswer(i));
+      btn.addEventListener('touchend', (e) => { e.preventDefault(); selectAnswer(i); });
+    }
+    grid.appendChild(btn);
+  });
+
+  // Feedback
+  const fb = document.getElementById('feedbackBox');
+  if (answered) {
+    const chosen = answers[current];
+    if (chosen === q.correct) {
+      fb.className = 'feedback-box show correct';
+      fb.textContent = '✓ Correct!';
+    } else {
+      fb.className = 'feedback-box show incorrect';
+      fb.textContent = '✗ Incorrect. Correct answer: ' + labels[q.correct] + '. ' + q.options[q.correct];
+    }
+  } else {
+    fb.className = 'feedback-box';
+    fb.textContent = '';
+  }
+
+  // Nav buttons
+  document.getElementById('prevBtn').disabled = current === 0;
+  const nextBtn = document.getElementById('nextBtn');
+  if (current === total - 1) {
+    nextBtn.textContent = 'FINISH ✔';
+  } else {
+    nextBtn.textContent = 'NEXT ▶';
+  }
+}
+
+// ===================================================================
+// SELECT ANSWER
+// ===================================================================
+function selectAnswer(idx) {
+  if (answers.hasOwnProperty(current)) return;
+  const q = questions[current];
+  answers[current] = idx;
+
+  if (idx === q.correct) {
+    correct++;
+  } else {
+    wrong++;
+    wrongList.push({ idx: current, chosen: idx });
+  }
+  updateScoreDisplay();
+  renderQuestion();
+}
+
+// ===================================================================
+// NAVIGATION
+// ===================================================================
+function nextQuestion() {
+  if (current < total - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    showFinalResults();
+  }
+}
+
+function prevQuestion() {
+  if (current > 0) {
+    current--;
+    renderQuestion();
+  }
+}
+
+function updateProgress() {
+  const answered = Object.keys(answers).length;
+  const pct = (answered / total) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+function updateScoreDisplay() {
+  document.getElementById('scoreCorrect').textContent = correct;
+  document.getElementById('scoreWrong').textContent = wrong;
+}
+
+// ===================================================================
+// FINAL RESULTS
+// ===================================================================
+function showFinalResults() {
+  const answered = Object.keys(answers).length;
+  const skipped = total - answered;
+  const pct = answered > 0 ? Math.round((correct / total) * 100) : 0;
+
+  document.getElementById('resPct').textContent = pct + '%';
+  document.getElementById('resCorrect').textContent = correct;
+  document.getElementById('resWrong').textContent = wrong;
+  document.getElementById('resTotal').textContent = answered;
+  document.getElementById('resSkipped').textContent = skipped;
+
+  let rating, ratingColor;
+  if (pct >= 90) { rating = '⭐ EXCELLENT ⭐'; ratingColor = 'var(--gold)'; }
+  else if (pct >= 75) { rating = '✅ GREAT WORK'; ratingColor = 'var(--green)'; }
+  else if (pct >= 60) { rating = '👍 GOOD'; ratingColor = 'var(--accent)'; }
+  else if (pct >= 45) { rating = '📚 NEEDS REVIEW'; ratingColor = 'var(--gold)'; }
+  else { rating = '⚠ NEEDS IMPROVEMENT'; ratingColor = 'var(--red)'; }
+
+  const ratingEl = document.getElementById('resRating');
+  ratingEl.textContent = rating;
+  ratingEl.style.color = ratingColor;
+
+  document.getElementById('reviewBtn').style.display = wrongList.length > 0 ? 'inline-flex' : 'none';
+
+  showScreen('resultScreen');
+}
+
+// ===================================================================
+// REVIEW MISTAKES
+// ===================================================================
+function showReview() {
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  const labels = ['A', 'B', 'C', 'D'];
+
+  if (wrongList.length === 0) {
+    list.innerHTML = '<div class="review-item"><div class="q-text">🎉 No mistakes to review!</div></div>';
+  } else {
+    wrongList.forEach((item, i) => {
+      const q = questions[item.idx];
+      const div = document.createElement('div');
+      div.className = 'review-item';
+      div.innerHTML = `
+        <div class="q-meta">
+          <span class="q-badge ${q.diff}">${q.diff}</span>
+          <span class="q-type-badge">${q.type}</span>
+          <span style="font-size:12px;color:var(--text3);font-family:'Share Tech Mono',monospace;">Q${item.idx + 1}</span>
+        </div>
+        <div class="q-text">${i + 1}. ${q.text}</div>
+        <div class="review-ans your-ans">✗ Your answer: ${labels[item.chosen] || '?'}. ${q.options[item.chosen] || 'No answer'}</div>
+        <div class="review-ans correct-ans-r">✓ Correct answer: ${labels[q.correct]}. ${q.options[q.correct]}</div>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  showScreen('reviewScreen');
+}
+
+function showResults() { showScreen('resultScreen'); }
+function goHome() { showScreen('startScreen'); }
+
+function confirmRestart() {
+  if (confirm('Restart the quiz? Your current progress will be lost.')) {
+    startQuiz();
+  }
+}
+
+// ===================================================================
+// KEYBOARD SHORTCUTS
+// ===================================================================
+document.addEventListener('keydown', (e) => {
+  const active = document.querySelector('.screen.active')?.id;
+  if (active !== 'quizScreen') return;
+
+  const keyMap = { 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+  const key = e.key.toLowerCase();
+
+  if (keyMap.hasOwnProperty(key)) {
+    if (!answers.hasOwnProperty(current)) {
+      const btns = document.querySelectorAll('.option-btn');
+      if (btns[keyMap[key]]) selectAnswer(keyMap[key]);
+    }
+  } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+    nextQuestion();
+  } else if (e.key === 'ArrowLeft') {
+    prevQuestion();
+  }
+});
+
+// ===================================================================
+// INIT
+// ===================================================================
+document.getElementById('totalQNum').textContent = RAW_QUESTIONS.length;
+</script>
+</body>
+</html>
